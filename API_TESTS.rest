@@ -1,0 +1,131 @@
+/**
+ * API Test Examples
+ * 
+ * This file contains example requests for testing the User Management API
+ * You can use these with tools like:
+ * - Postman
+ * - Insomnia
+ * - cURL
+ * - VS Code REST Client extension
+ */
+
+// ============================================
+// HEALTH CHECK
+// ============================================
+
+### Health Check
+GET http://localhost:3000/health
+
+// ============================================
+// USER CRUD OPERATIONS
+// ============================================
+
+### Get All Users
+GET http://localhost:3000/users
+
+### Get User by ID
+GET http://localhost:3000/users/1
+
+### Create User
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "age": 30
+}
+
+### Create Another User
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "email": "jane@example.com",
+  "age": 28
+}
+
+### Update User (1)
+PUT http://localhost:3000/users/1
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "age": 31
+}
+
+### Update User (2)
+PUT http://localhost:3000/users/2
+Content-Type: application/json
+
+{
+  "name": "Jane Updated",
+  "age": 29
+}
+
+### Delete User (2)
+DELETE http://localhost:3000/users/2
+
+// ============================================
+// ERROR SCENARIOS (Testing)
+// ============================================
+
+### Missing Required Field (Name)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "age": 25
+}
+
+### Invalid Email Format
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "invalid-email",
+  "age": 25
+}
+
+### Invalid Age (Out of Range)
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "age": 200
+}
+
+### Get Non-Existent User
+GET http://localhost:3000/users/999
+
+### Delete Non-Existent User
+DELETE http://localhost:3000/users/999
+
+### Update Non-Existent User
+PUT http://localhost:3000/users/999
+Content-Type: application/json
+
+{
+  "name": "Updated User"
+}
+
+// ============================================
+// NOTES
+// ============================================
+
+// To use this file with VS Code REST Client:
+// 1. Install "REST Client" extension by Huachao Mao
+// 2. Open this file in VS Code
+// 3. Click "Send Request" above each request block
+
+// To use with cURL:
+// Example: 
+// curl -X GET http://localhost:3000/users
+// curl -X POST http://localhost:3000/users \
+//   -H "Content-Type: application/json" \
+//   -d '{"name":"Test","email":"test@example.com","age":25}'
